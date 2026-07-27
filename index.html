@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Of J&S Computer Training Center</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+               RESET & BASE UI REDESIGN
+            ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a1128;
+            --primary-mid: #1c2541;
+            --primary-light: #274060;
+            --accent-gold: #f1c40f;
+            --accent-gold-light: #f9d976;
+            --accent-blue: #3a86ff;
+            --accent-cyan: #00f5d4;
+            --bg-main: #f4f7fc;
+            --card-bg: #ffffff;
+            --text-dark: #0d1b2a;
+            --text-soft: #415a77;
+            --shadow-soft: 0 10px 30px rgba(13, 27, 42, 0.08);
+            --shadow-hover: 0 20px 40px rgba(13, 27, 42, 0.15);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================================
+               LOGIN OVERLAY
+            ============================================================ */
+        #loginOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 17, 40, 0.92);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #loginOverlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 48px 40px 40px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+
+        .login-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .login-card .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-mid));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            box-shadow: 0 8px 24px rgba(10, 17, 40, 0.2);
+        }
+
+        .login-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .login-card .subtitle {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .login-card .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .login-card .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .login-card .form-group label i {
+            color: var(--accent-gold);
+            width: 20px;
+        }
+
+        .login-card .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8fafc;
+            font-family: inherit;
+        }
+
+        .login-card .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(241, 196, 15, 0.15);
+            background: white;
+        }
+
+        .login-card .form-group input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        .login-card .login-error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-height: 24px;
+            margin-top: 4px;
+        }
+
+        .login-card .btn-login {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-mid));
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .login-card .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(28, 37, 65, 0.3);
+            background: linear-gradient(135deg, var(--accent-gold), #f39c12);
+            color: var(--primary-dark);
+        }
+
+        .login-card .login-hint {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            background: #f1f5f9;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px dashed #cbd5e1;
+        }
+
+        .login-card .login-hint strong {
+            color: var(--primary-dark);
+        }
+
+        /* ============================================================
+               BUTTONS & BADGES
+            ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            background: linear-gradient(135deg, var(--primary-mid), var(--primary-light));
+            color: white;
+            box-shadow: 0 6px 18px rgba(28, 37, 65, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(28, 37, 65, 0.35);
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-mid);
+            color: var(--primary-mid);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-mid);
+            color: white;
+            border-color: var(--primary-mid);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            color: var(--primary-dark);
+            box-shadow: 0 6px 18px rgba(241, 196, 15, 0.3);
+        }
+
+        .btn-gold:hover {
+            background: var(--accent-gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(241, 196, 15, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+        }
+
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(241, 196, 15, 0.15);
+            color: #d4ac0d;
+            border: 1px solid rgba(241, 196, 15, 0.4);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-outline {
+            background: transparent;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .badge-green {
+            background: rgba(34, 197, 94, 0.15);
+            color: #16a34a;
+            border-color: rgba(34, 197, 94, 0.4);
+        }
+
+        .badge-blue {
+            background: rgba(58, 134, 255, 0.15);
+            color: #2563eb;
+            border-color: rgba(58, 134, 255, 0.4);
+        }
+
+        /* ============================================================
+               HEADER / NAV
+            ============================================================ */
+        header {
+            background: rgba(10, 17, 40, 0.92);
+            backdrop-filter: blur(16px);
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-area img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+            background: white;
+            padding: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .logo-area img:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .logo-area h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff, var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .header-user .user-name {
+            font-weight: 600;
+            color: white;
+        }
+
+        .header-user .logout-btn {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header-user .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.4);
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        nav a {
+            color: #e2e8f0;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a i {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+        }
+
+        nav a:hover {
+            background: rgba(241, 196, 15, 0.2);
+            color: white;
+        }
+
+        nav a.active {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        nav a.active i {
+            color: var(--primary-dark);
+        }
+
+        /* ============================================================
+               HERO
+            ============================================================ */
+        .hero {
+            background: linear-gradient(135deg, #0a1128 0%, #1c2541 60%, #274060 100%);
+            padding: 70px 0 60px;
+            border-radius: 0 0 48px 48px;
+            margin-bottom: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(10, 17, 40, 0.2);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(241, 196, 15, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #ffffff, #f1c40f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 760px;
+            margin: 16px 0 24px;
+            line-height: 1.8;
+        }
+
+        .hero p strong {
+            color: #ffffff;
+        }
+
+        .hero .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .hero .badge-group .badge {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            padding: 8px 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        /* ============================================================
+               SECTION TITLES
+            ============================================================ */
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 40px 0 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-gold), transparent);
+            margin-left: 15px;
+            border-radius: 2px;
+        }
+
+        .section-title i {
+            color: var(--accent-gold);
+            background: var(--primary-dark);
+            padding: 10px;
+            border-radius: 14px;
+            font-size: 1.4rem;
+        }
+
+        /* ============================================================
+               UNIT CARDS
+            ============================================================ */
+        .unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 32px;
+            margin: 28px 0 20px;
+        }
+
+        .unit-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-gold);
+        }
+
+        .unit-card .lesson-number {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-mid));
+            color: var(--accent-gold);
+            border-radius: 30px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+
+        .unit-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .unit-card h3 i {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        .unit-card ul {
+            list-style: none;
+            margin: 8px 0 16px;
+        }
+
+        .unit-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-soft);
+        }
+
+        .unit-card ul li i {
+            color: var(--accent-gold);
+            width: 18px;
+            font-size: 0.85rem;
+        }
+
+        /* --- INSTRUCTION BOX --- */
+        .instruction-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin: 14px 0;
+        }
+
+        .instruction-box .box-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .doc-mockup {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .toolbar-mock {
+            background: #edf2f7;
+            padding: 6px 10px;
+            border-bottom: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.75rem;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .toolbar-btn.active {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        .doc-canvas {
+            padding: 12px;
+            font-size: 0.85rem;
+            background: #fff;
+            min-height: 85px;
+        }
+
+        /* --- REALITY EXERCISES --- */
+        .exercise-group {
+            margin-top: 12px;
+        }
+
+        .reality-exercise-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+
+        .reality-exercise-card:hover {
+            border-color: #22c55e;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
+        }
+
+        .reality-exercise-card .ex-header {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #166534;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .reality-exercise-card p {
+            font-size: 0.88rem;
+            color: #15803d;
+            line-height: 1.5;
+        }
+
+        .exercise-done-btn {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            background: #e2e8f0;
+            color: #475569;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .exercise-done-btn.completed {
+            background: #22c55e;
+            color: white;
+        }
+
+        .exercise-done-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .exercise-progress-indicator {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exercise-progress-indicator .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: inline-block;
+        }
+
+        .exercise-progress-indicator .dot.done {
+            background: #22c55e;
+        }
+
+        /* ============================================================
+               VOCABULARY SECTION
+            ============================================================ */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 28px 0 20px;
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            box-shadow: var(--shadow-soft);
+            border-left: 5px solid var(--accent-gold);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-left-color: var(--accent-blue);
+        }
+
+        .vocab-card .term {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vocab-card .term i {
+            color: var(--accent-gold);
+            font-size: 1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .vocab-card .definition {
+            color: var(--text-soft);
+            font-size: 0.92rem;
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .vocab-card .tag {
+            margin-top: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #94a3b8;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .vocab-search {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .vocab-search input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: white;
+            font-family: inherit;
+        }
+
+        .vocab-search input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(241, 196, 15, 0.1);
+        }
+
+        .vocab-count {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 8px;
+        }
+
+        /* ============================================================
+               QUIZ ZONE
+            ============================================================ */
+        .quiz-zone {
+            background: white;
+            border-radius: 36px;
+            padding: 40px;
+            margin: 50px 0 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(58, 134, 255, 0.3);
+            position: relative;
+        }
+
+        .quiz-zone .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .quiz-zone .quiz-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-zone .quiz-header h2 i {
+            color: var(--accent-blue);
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-progress .progress-bar {
+            width: 200px;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .quiz-progress .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .quiz-question {
+            margin: 18px 0;
+            padding: 20px 24px;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            border-left: 5px solid var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        .quiz-question:hover {
+            background: #f1f5f9;
+        }
+
+        .quiz-question .q-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .quiz-question .options label {
+            display: flex;
+            align-items: center;
+            margin: 6px 0;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .quiz-question .options label:hover {
+            background: #e0f2fe;
+            border-color: #38bdf8;
+        }
+
+        .quiz-question .options input[type="radio"] {
+            margin-right: 14px;
+            accent-color: var(--accent-blue);
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+
+        .quiz-question.correct {
+            border-left-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .quiz-question.wrong {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .quiz-question .feedback-badge {
+            display: none;
+            margin-top: 10px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .quiz-question.correct .feedback-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .quiz-question.wrong .feedback-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 32px 0 8px;
+        }
+
+        .quiz-result-box {
+            margin-top: 24px;
+            padding: 20px 28px;
+            background: #f0fdf4;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #166534;
+            display: none;
+            border-left: 6px solid #22c55e;
+            animation: fadeSlide 0.4s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .quiz-result-box.show {
+            display: block;
+        }
+
+        .quiz-result-box .score-highlight {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+               CHALLENGES
+            ============================================================ */
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 28px 0 20px;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 2px dashed #cbd5e1;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .challenge-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-4px);
+        }
+
+        .challenge-card .challenge-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .challenge-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .challenge-card p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        .challenge-card .challenge-tag {
+            display: inline-block;
+            margin-top: 12px;
+            background: #fefce8;
+            color: #854d0e;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid #fcd34d;
+        }
+
+        /* ============================================================
+               EXAM SECTION
+            ============================================================ */
+        .exam-section {
+            background: white;
+            border-radius: 36px;
+            padding: 40px;
+            margin: 50px 0 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            position: relative;
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .exam-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .exam-header h2 i {
+            color: var(--accent-gold);
+        }
+
+        .question {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            border-left: 5px solid var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .question:hover {
+            background: #f1f5f9;
+        }
+
+        .question p {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .options label:hover {
+            background: #e0f2fe;
+            border-color: #38bdf8;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 14px;
+            accent-color: var(--primary-mid);
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .exam-actions {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 32px 0 8px;
+        }
+
+        .result-box {
+            margin-top: 24px;
+            padding: 20px 28px;
+            background: #f0fdf4;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #166534;
+            display: none;
+            border-left: 6px solid #22c55e;
+            animation: fadeSlide 0.4s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box .score-highlight {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        /* ============================================================
+               FEATURES
+            ============================================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 28px 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 14px;
+            background: #fefce8;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .feature-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        /* ============================================================
+               FOOTER
+            ============================================================ */
+        footer {
+            background: var(--primary-dark);
+            color: #94a3b8;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            border-radius: 48px 48px 0 0;
+        }
+
+        footer .footer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        footer .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        footer .footer-brand img {
+            height: 48px;
+            border-radius: 12px;
+            background: white;
+            padding: 4px;
+        }
+
+        footer .footer-brand h3 {
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        footer .social-links a {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        footer .social-links a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-4px);
+        }
+
+        footer .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* ============================================================
+               SCROLL TO TOP
+            ============================================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-6px);
+            background: var(--accent-gold-light);
+        }
+
+        /* ============================================================
+               RESPONSIVE
+            ============================================================ */
+        @media (max-width: 768px) {
+            .header-flex {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav a {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .unit-grid {
+                grid-template-columns: 1fr;
+            }
+            .exam-section,
+            .quiz-zone {
+                padding: 24px 18px;
+            }
+            .exam-header h2,
+            .quiz-zone .quiz-header h2 {
+                font-size: 1.6rem;
+            }
+            footer .footer-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .quiz-progress .progress-bar {
+                width: 120px;
+            }
+            .login-card {
+                padding: 32px 24px 28px;
+            }
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================
+               MAIN CONTENT WRAPPER (hidden until login)
+            ============================================================ */
+        #mainContent {
+            display: none;
+        }
+
+        #mainContent.visible {
+            display: block;
+        }
+
+        /* ============================================================
+               LOGIN ANIMATIONS
+            ============================================================ */
+        .login-card .login-success {
+            display: none;
+            color: #22c55e;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .login-card .login-success.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    LOGIN OVERLAY
+    ============================================================ -->
+    <div id="loginOverlay">
+        <div class="login-card">
+            <div class="login-logo"><img src="logo.png" alt="" style="width: 150px; height: auto;"></div>
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to access your learning dashboard</p>
+
+            <form id="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="usernameInput"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="usernameInput" placeholder="Enter your name" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="passwordInput"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="passwordInput" placeholder="Enter password" required>
+                </div>
+                <div id="loginError" class="login-error"></div>
+                <button type="submit" class="btn-login"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+            </form>
+
+            <div class="login-hint">
+                <i class="fas fa-info-circle"></i> Use any username · Password: <strong>HJS2024</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    MAIN CONTENT (hidden until login)
+    ============================================================ -->
+    <div id="mainContent">
+
+        <!-- ============================================================
+        HEADER
+        ============================================================ -->
+        <header>
+            <div class="container header-flex">
+                <div class="logo-area">
+                    <img src="logo.png" alt="House Of J&S Logo"
+                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Crect fill=%22%230a1128%22 width=%22100%22 height=%22100%22 rx=%2215%22/%3E%3Ctext x=%2220%22 y=%2265%22 font-size=%2230%22 fill=%22%23f1c40f%22 font-family=%22Arial%22 font-weight=%22bold%22%3EJ%26S%3C/text%3E%3C/svg%3E'">
+                    <h1>House Of J&S Computer Training Center</h1>
+                </div>
+                <div class="header-user">
+                    <span class="user-name" id="displayUsername"><i class="fas fa-user-circle"></i> Student</span>
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <nav>
+                    <a href="#home" class="active"><i class="fas fa-home"></i> Home</a>
+                    <a href="#units"><i class="fas fa-book-open"></i> Lessons</a>
+                    <a href="#vocabulary"><i class="fas fa-graduation-cap"></i> Vocabulary</a>
+                    <a href="#quiz-zone"><i class="fas fa-brain"></i> Quiz</a>
+                    <a href="#exam"><i class="fas fa-pencil-alt"></i> Exam</a>
+                    <a href="#challenges"><i class="fas fa-trophy"></i> Challenges</a>
+                    <a href="#features"><i class="fas fa-cogs"></i> Features</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ============================================================
+        HERO
+        ============================================================ -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h2>Creative Media · Digital Literacy ·<br>Computational Thinking</h2>
+                <p>
+                    <strong>Oxford International Primary Computing (Year 4, Third Edition) — Unit 1</strong>
+                    <br>Master document creation, formatting, collaboration, and proofing tools.
+                    Complete all 6 lessons, practice with 20+ quiz questions, and test your knowledge with the Unit Exam.
+                </p>
+                <div class="badge-group">
+                    <span class="badge"><i class="fas fa-check-circle"></i> Text Editing</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Headings &amp; Lists</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Headers &amp; Footers</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Track Changes</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Find &amp; Replace</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> 20+ Quiz Questions</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        UNITS / LESSONS (1.1 – 1.6)
+        ============================================================ -->
+        <div class="container" id="units">
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> Unit 1 — Lessons</h2>
+            <div class="unit-grid">
+
+                <!-- Lesson 1.1 -->
+                <div class="unit-card" data-lesson="1.1">
+                    <span class="lesson-number">Lesson 1.1</span>
+                    <h3><i class="fas fa-file-alt"></i> Start a new document</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> Create a blank document</li>
+                        <li><i class="fas fa-chevron-right"></i> Paragraph &amp; line breaks</li>
+                        <li><i class="fas fa-chevron-right"></i> Text alignment (left, center, right)</li>
+                        <li><i class="fas fa-chevron-right"></i> Margins and page setup</li>
+                        <li><i class="fas fa-chevron-right"></i> Assistive technology (screen readers)</li>
+                    </ul>
+
+                    <div class="instruction-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Instruction — Alignment &amp; Breaks</div>
+                        <div class="doc-mockup">
+                            <div class="toolbar-mock">
+                                <span class="toolbar-btn active"><i class="fas fa-align-left"></i> Left</span>
+                                <span class="toolbar-btn"><i class="fas fa-align-center"></i> Center</span>
+                                <span class="toolbar-btn"><i class="fas fa-align-right"></i> Right</span>
+                            </div>
+                            <div class="doc-canvas" style="font-size:0.78rem;">
+                                <p style="text-align:left; color:#1e293b;"><strong>Heading</strong> (Paragraph Break ⏎)</p>
+                                <p style="text-align:left; color:#64748b; margin-top:4px;">First sentence...<br>(Shift+Enter Line Break ↵)<br>Second line without spacing.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group">
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.1A</div>
+                            <p>Create a new document titled <em>"My School Profile"</em>. Type 2 paragraphs about your school with <strong>Centered Alignment</strong> for the title and <strong>Left Alignment</strong> for the body text. Use a paragraph break between the title and body, and a line break inside the second paragraph.</p>
+                            <button class="exercise-done-btn" data-exercise="1.1A"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.1B</div>
+                            <p>Open a new blank document. Set the page margins to <strong>1 inch (2.54 cm)</strong> on all sides. Type a short poem (4 lines) and experiment with <strong>Left, Center, and Right</strong> alignment for each line.</p>
+                            <button class="exercise-done-btn" data-exercise="1.1B"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.1C</div>
+                            <p>Enable your screen reader or accessibility tool. Create a document with a clear <strong>heading structure</strong> (use H1, H2) and test if the screen reader can navigate through the headings properly.</p>
+                            <button class="exercise-done-btn" data-exercise="1.1C"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                    </div>
+                    <div class="exercise-progress-indicator">
+                        <span>Progress:</span>
+                        <span class="dot" data-exercise="1.1A"></span>
+                        <span class="dot" data-exercise="1.1B"></span>
+                        <span class="dot" data-exercise="1.1C"></span>
+                        <span id="progress-1.1" style="margin-left:8px;">0/3</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top:16px;"><i class="fas fa-play"></i> Practice</a>
+                </div>
+
+                <!-- Lesson 1.2 -->
+                <div class="unit-card" data-lesson="1.2">
+                    <span class="lesson-number">Lesson 1.2</span>
+                    <h3><i class="fas fa-highlighter"></i> Select and change text</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> Selecting text (mouse &amp; keyboard)</li>
+                        <li><i class="fas fa-chevron-right"></i> Changing fonts (Serif, Sans-serif, Display)</li>
+                        <li><i class="fas fa-chevron-right"></i> Font size and colour</li>
+                        <li><i class="fas fa-chevron-right"></i> Readability and accessibility</li>
+                    </ul>
+
+                    <div class="instruction-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Instruction — Font Formatting</div>
+                        <div class="doc-mockup">
+                            <div class="toolbar-mock">
+                                <span class="toolbar-btn">Font: <strong>Arial</strong> ▾</span>
+                                <span class="toolbar-btn">Size: <strong>16pt</strong></span>
+                                <span class="toolbar-btn active"><i class="fas fa-bold"></i> B</span>
+                                <span class="toolbar-btn"><i class="fas fa-italic"></i> <i>I</i></span>
+                            </div>
+                            <div class="doc-canvas">
+                                <span style="font-family:'Times New Roman', serif; font-size:0.8rem; background:#fef08a; padding:2px 4px;">Selected Text</span>
+                                <span style="font-family:sans-serif; font-size:0.8rem; color:#2563eb; font-weight:bold;"> → Bold Sans-Serif</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group">
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.2A</div>
+                            <p>Copy a paragraph from a website into a new document. Highlight the title, change the font to <strong>Georgia (Serif)</strong>, size <strong>18pt Bold</strong>, and color <strong>dark blue</strong>. Change the body text to <strong>Calibri (Sans-serif)</strong>, size 12pt.</p>
+                            <button class="exercise-done-btn" data-exercise="1.2A"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.2B</div>
+                            <p>Select text using three different methods: (1) click and drag, (2) double-click a word, (3) <strong>Ctrl+A</strong> to select all. Change the font color of the selected text to <strong>#e67e22 (orange)</strong>.</p>
+                            <button class="exercise-done-btn" data-exercise="1.2B"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.2C</div>
+                            <p>Create a document with a mix of Serif and Sans-serif fonts. Test readability by asking a classmate to read it. Which font is easier to read on screen? Write your findings below the text.</p>
+                            <button class="exercise-done-btn" data-exercise="1.2C"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                    </div>
+                    <div class="exercise-progress-indicator">
+                        <span>Progress:</span>
+                        <span class="dot" data-exercise="1.2A"></span>
+                        <span class="dot" data-exercise="1.2B"></span>
+                        <span class="dot" data-exercise="1.2C"></span>
+                        <span id="progress-1.2" style="margin-left:8px;">0/3</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top:16px;"><i class="fas fa-play"></i> Practice</a>
+                </div>
+
+                <!-- Lesson 1.3 -->
+                <div class="unit-card" data-lesson="1.3">
+                    <span class="lesson-number">Lesson 1.3</span>
+                    <h3><i class="fas fa-list-ul"></i> Add headings and lists</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> Subheadings using Styles</li>
+                        <li><i class="fas fa-chevron-right"></i> Bulleted lists (unordered)</li>
+                        <li><i class="fas fa-chevron-right"></i> Numbered lists (ordered)</li>
+                        <li><i class="fas fa-chevron-right"></i> Custom bullet &amp; number styles</li>
+                    </ul>
+
+                    <div class="instruction-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Instruction — Bulleted vs Numbered</div>
+                        <div class="doc-mockup">
+                            <div class="toolbar-mock">
+                                <span class="toolbar-btn active"><i class="fas fa-list-ul"></i> Bullet</span>
+                                <span class="toolbar-btn"><i class="fas fa-list-ol"></i> Number</span>
+                            </div>
+                            <div class="doc-canvas" style="font-size:0.78rem;">
+                                <div style="display:flex; gap:16px;">
+                                    <div>• Apples<br>• Bananas</div>
+                                    <div style="border-left:1px solid #e2e8f0; padding-left:12px;">1. Step One<br>2. Step Two</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group">
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.3A</div>
+                            <p>Create a recipe document. Use a <strong>Numbered List</strong> for the step-by-step cooking instructions (minimum 5 steps) and a <strong>Bulleted List</strong> for the ingredients. Add a main heading and a subheading.</p>
+                            <button class="exercise-done-btn" data-exercise="1.3A"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.3B</div>
+                            <p>Create a document about your favorite hobby. Use <strong>Heading 1</strong> for the main title, <strong>Heading 2</strong> for sections, and a <strong>Bulleted List</strong> for equipment needed. Then add a <strong>Numbered List</strong> for the steps to get started.</p>
+                            <button class="exercise-done-btn" data-exercise="1.3B"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.3C</div>
+                            <p>Customize your list styles: Change the bullet symbol to a <strong>square</strong> or <strong>diamond</strong>. Change the numbered list to use <strong>Roman numerals</strong> (i, ii, iii) instead of regular numbers.</p>
+                            <button class="exercise-done-btn" data-exercise="1.3C"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                    </div>
+                    <div class="exercise-progress-indicator">
+                        <span>Progress:</span>
+                        <span class="dot" data-exercise="1.3A"></span>
+                        <span class="dot" data-exercise="1.3B"></span>
+                        <span class="dot" data-exercise="1.3C"></span>
+                        <span id="progress-1.3" style="margin-left:8px;">0/3</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top:16px;"><i class="fas fa-play"></i> Practice</a>
+                </div>
+
+                <!-- Lesson 1.4 -->
+                <div class="unit-card" data-lesson="1.4">
+                    <span class="lesson-number">Lesson 1.4</span>
+                    <h3><i class="fas fa-bookmark"></i> Help readers find things</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> Headers and footers</li>
+                        <li><i class="fas fa-chevron-right"></i> Page numbers</li>
+                        <li><i class="fas fa-chevron-right"></i> Table of Contents (TOC)</li>
+                        <li><i class="fas fa-chevron-right"></i> Updating TOC</li>
+                    </ul>
+
+                    <div class="instruction-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Instruction — Header, Footer &amp; TOC</div>
+                        <div class="doc-mockup">
+                            <div style="background:#f1f5f9; padding:4px 8px; font-size:0.7rem; color:#64748b; border-bottom:1px dashed #cbd5e1;">[ Header: Document Title ]</div>
+                            <div class="doc-canvas" style="font-size:0.75rem;">
+                                <strong>Table of Contents</strong>
+                                <div style="color:#3b82f6; font-size:0.7rem; margin-top:2px;">1. Introduction ......... Page 1<br>2. Main Topic ............. Page 2</div>
+                            </div>
+                            <div style="background:#f1f5f9; padding:4px 8px; font-size:0.7rem; color:#64748b; border-top:1px dashed #cbd5e1; text-align:right;">[ Footer: Page 1 ]</div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group">
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.4A</div>
+                            <p>Create a 3-page document. Insert a <strong>Header</strong> with your full name and the document title. Insert a <strong>Footer</strong> with automatic <strong>page numbers</strong> in the format "Page X of Y".</p>
+                            <button class="exercise-done-btn" data-exercise="1.4A"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.4B</div>
+                            <p>Write a short report (at least 2 pages) with clear headings. Insert an automatic <strong>Table of Contents</strong> at the beginning. Add a new section with a heading and <strong>update</strong> the TOC to reflect the change.</p>
+                            <button class="exercise-done-btn" data-exercise="1.4B"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.4C</div>
+                            <p>Add a <strong>different header</strong> on the first page (e.g., "Draft") and a different header on the remaining pages (e.g., "Final Report"). Use the "Different First Page" option.</p>
+                            <button class="exercise-done-btn" data-exercise="1.4C"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                    </div>
+                    <div class="exercise-progress-indicator">
+                        <span>Progress:</span>
+                        <span class="dot" data-exercise="1.4A"></span>
+                        <span class="dot" data-exercise="1.4B"></span>
+                        <span class="dot" data-exercise="1.4C"></span>
+                        <span id="progress-1.4" style="margin-left:8px;">0/3</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top:16px;"><i class="fas fa-play"></i> Practice</a>
+                </div>
+
+                <!-- Lesson 1.5 -->
+                <div class="unit-card" data-lesson="1.5">
+                    <span class="lesson-number">Lesson 1.5</span>
+                    <h3><i class="fas fa-users"></i> Edit a document together</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> Collaborating &amp; sharing</li>
+                        <li><i class="fas fa-chevron-right"></i> Track Changes (accept / reject)</li>
+                        <li><i class="fas fa-chevron-right"></i> Adding Comments</li>
+                        <li><i class="fas fa-chevron-right"></i> Reviewing feedback</li>
+                    </ul>
+
+                    <div class="instruction-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Instruction — Track Changes &amp; Review</div>
+                        <div class="doc-mockup">
+                            <div class="doc-canvas" style="font-size:0.78rem;">
+                                <span style="text-decoration:line-through; color:#ef4444;">old text</span>
+                                <span style="color:#22c55e; font-weight:bold;"> new edit</span>
+                                <div style="background:#fef3c7; border-left:3px solid #f59e0b; padding:4px 6px; font-size:0.68rem; margin-top:4px;">💬 Comment: "Please rephrase this line"</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group">
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.5A</div>
+                            <p>Share a document with a classmate. Enable <strong>Track Changes</strong>. Have your classmate make at least 3 edits (add, delete, reformat). Practice <strong>Accepting</strong> or <strong>Rejecting</strong> each change.</p>
+                            <button class="exercise-done-btn" data-exercise="1.5A"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.5B</div>
+                            <p>Insert <strong>Comments</strong> on a document to give feedback. Write at least 3 comments: one suggestion for improvement, one question, and one positive comment. Then respond to a comment from a peer.</p>
+                            <button class="exercise-done-btn" data-exercise="1.5B"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.5C</div>
+                            <p>Simulate a group review: Create a document, share it with 2-3 classmates. Each person adds <strong>Track Changes</strong> and <strong>Comments</strong>. Then review all changes together and decide which to keep.</p>
+                            <button class="exercise-done-btn" data-exercise="1.5C"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                    </div>
+                    <div class="exercise-progress-indicator">
+                        <span>Progress:</span>
+                        <span class="dot" data-exercise="1.5A"></span>
+                        <span class="dot" data-exercise="1.5B"></span>
+                        <span class="dot" data-exercise="1.5C"></span>
+                        <span id="progress-1.5" style="margin-left:8px;">0/3</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top:16px;"><i class="fas fa-play"></i> Practice</a>
+                </div>
+
+                <!-- Lesson 1.6 -->
+                <div class="unit-card" data-lesson="1.6">
+                    <span class="lesson-number">Lesson 1.6</span>
+                    <h3><i class="fas fa-check-double"></i> Finalize a document</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i> Find &amp; Replace tool</li>
+                        <li><i class="fas fa-chevron-right"></i> Spell checker &amp; proofing</li>
+                        <li><i class="fas fa-chevron-right"></i> Editor / Grammar tools</li>
+                        <li><i class="fas fa-chevron-right"></i> Final review checklist</li>
+                    </ul>
+
+                    <div class="instruction-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Instruction — Find &amp; Replace</div>
+                        <div class="doc-mockup" style="padding:8px;">
+                            <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:6px; font-size:0.72rem;">
+                                Find: <span style="background:white; border:1px solid #ccc; padding:1px 4px;">teh</span><br>
+                                Replace: <span style="background:white; border:1px solid #ccc; padding:1px 4px;">the</span>
+                                <span class="toolbar-btn" style="display:inline-block; margin-top:4px; background:#2563eb; color:white;">Replace All</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-group">
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.6A</div>
+                            <p>Run <strong>Spell Check</strong> on a document you've created. Fix all red-underlined spelling errors. Then run <strong>Grammar Check</strong> and fix at least 2 grammar suggestions.</p>
+                            <button class="exercise-done-btn" data-exercise="1.6A"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.6B</div>
+                            <p>Use <strong>Find and Replace</strong> to replace every occurrence of the word "grade" with "class" in a document. Then replace every occurrence of "students" with "learners".</p>
+                            <button class="exercise-done-btn" data-exercise="1.6B"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                        <div class="reality-exercise-card">
+                            <div class="ex-header"><i class="fas fa-laptop-code"></i> Exercise 1.6C</div>
+                            <p>Create a <strong>final review checklist</strong> for your document. Include: spelling, grammar, headings, lists, page numbers, and formatting. Check off each item as you verify it.</p>
+                            <button class="exercise-done-btn" data-exercise="1.6C"><i class="fas fa-check"></i> Mark Done</button>
+                        </div>
+                    </div>
+                    <div class="exercise-progress-indicator">
+                        <span>Progress:</span>
+                        <span class="dot" data-exercise="1.6A"></span>
+                        <span class="dot" data-exercise="1.6B"></span>
+                        <span class="dot" data-exercise="1.6C"></span>
+                        <span id="progress-1.6" style="margin-left:8px;">0/3</span>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-top:16px;"><i class="fas fa-play"></i> Practice</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================
+        VOCABULARY SECTION
+        ============================================================ -->
+        <div class="container" id="vocabulary">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Vocabulary · Word &amp; Meaning</h2>
+            <div class="vocab-search">
+                <input type="text" id="vocabSearchInput" placeholder="🔍 Search for a term...">
+                <span class="badge badge-blue" id="vocabCount">0 terms</span>
+            </div>
+            <div class="vocab-grid" id="vocabGrid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+
+        <!-- ============================================================
+        PRACTICE QUIZ ZONE (20 Questions)
+        ============================================================ -->
+        <div class="container" id="quiz-zone">
+            <div class="quiz-zone">
+                <div class="quiz-header">
+                    <h2><i class="fas fa-brain"></i> Practice Quiz Zone</h2>
+                    <div class="quiz-progress">
+                        <span style="font-weight:600; font-size:0.9rem;" id="quizScoreLabel">0 / 20</span>
+                        <div class="progress-bar">
+                            <div class="fill" id="quizProgressFill" style="width:0%;"></div>
+                        </div>
+                        <span class="badge badge-green"><i class="fas fa-check-circle"></i> 20 Questions</span>
+                    </div>
+                </div>
+
+                <div id="quizContainer">
+                    <!-- Questions will be injected by JS -->
+                </div>
+
+                <div class="quiz-actions">
+                    <button class="btn btn-gold" id="submitQuiz"><i class="fas fa-check-circle"></i> Grade Quiz</button>
+                    <button class="btn btn-outline" id="resetQuiz"><i class="fas fa-undo-alt"></i> Reset</button>
+                </div>
+
+                <div id="quizResultBox" class="quiz-result-box">
+                    <i class="fas fa-star" style="color:var(--accent-gold);"></i>
+                    Your Score: <span class="score-highlight" id="quizScoreDisplay">0</span> / 20
+                    <br><span id="quizFeedbackMsg" style="font-weight:500; display:inline-block; margin-top:6px;"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        CHALLENGE CORNER
+        ============================================================ -->
+        <div class="container" id="challenges">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> Challenge Corner</h2>
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <div class="challenge-icon"><i class="fas fa-pen-fancy"></i></div>
+                    <h4>Challenge 1: Newsletter</h4>
+                    <p>Design a 2-page newsletter for your class. Include a title, 3 sections with headings, a bulleted list, and a numbered list. Add a header with the newsletter name and a footer with page numbers.</p>
+                    <span class="challenge-tag"><i class="fas fa-star"></i> Advanced</span>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-icon"><i class="fas fa-users-cog"></i></div>
+                    <h4>Challenge 2: Group Project</h4>
+                    <p>Work with 3 classmates on a shared document. Each person writes one section. Use Track Changes and Comments to review each other's work. Finalize with a Table of Contents.</p>
+                    <span class="challenge-tag"><i class="fas fa-star"></i> Collaboration</span>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-icon"><i class="fas fa-magic"></i></div>
+                    <h4>Challenge 3: Formatting Master</h4>
+                    <p>Take a plain text document and transform it into a professionally formatted report. Use headings, lists, font styling, headers/footers, and a TOC. Make it look like a real business report.</p>
+                    <span class="challenge-tag"><i class="fas fa-star"></i> Expert</span>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-icon"><i class="fas fa-search"></i></div>
+                    <h4>Challenge 4: Proofing Pro</h4>
+                    <p>Find a document with at least 10 spelling/grammar errors. Use Find and Replace and Spell Check to fix all errors. Create a list of all corrections made.</p>
+                    <span class="challenge-tag"><i class="fas fa-star"></i> Intermediate</span>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-icon"><i class="fas fa-book-open"></i></div>
+                    <h4>Challenge 5: Interactive TOC</h4>
+                    <p>Create a long document (5+ pages) with many headings. Generate a Table of Contents and add hyperlinks from the TOC entries to the corresponding sections.</p>
+                    <span class="challenge-tag"><i class="fas fa-star"></i> Advanced</span>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-icon"><i class="fas fa-universal-access"></i></div>
+                    <h4>Challenge 6: Accessibility Audit</h4>
+                    <p>Review a document and check for accessibility: heading structure, alt text for images, readable fonts, and color contrast. Write a report on your findings.</p>
+                    <span class="challenge-tag"><i class="fas fa-star"></i> Expert</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        FEATURES
+        ============================================================ -->
+        <div class="container" id="features">
+            <h2 class="section-title"><i class="fas fa-star"></i> Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h4>Word Processing</h4>
+                    <p style="font-size:0.9rem; color:var(--text-soft);">Master MS Word / Google Docs tools</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-people-arrows"></i>
+                    <h4>Collaboration</h4>
+                    <p style="font-size:0.9rem; color:var(--text-soft);">Track Changes &amp; Comments</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <h4>Proofing Tools</h4>
+                    <p style="font-size:0.9rem; color:var(--text-soft);">Spell check, Find &amp; Replace</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-universal-access"></i>
+                    <h4>Accessibility</h4>
+                    <p style="font-size:0.9rem; color:var(--text-soft);">Screen reader support, readable fonts</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>20+ Quiz Questions</h4>
+                    <p style="font-size:0.9rem; color:var(--text-soft);">Practice with interactive quizzes</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-trophy"></i>
+                    <h4>Challenge Tasks</h4>
+                    <p style="font-size:0.9rem; color:var(--text-soft);">Advanced exercises to extend learning</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Vocabulary Builder</h4>
+                    <p style="font-size:0.9rem; color:var(--text-soft);">25 key terms with meanings</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        EXAM SECTION (Unit 1)
+        ============================================================ -->
+        <div class="container" id="exam">
+            <div class="exam-section">
+                <div class="exam-header">
+                    <h2><i class="fas fa-graduation-cap"></i> Unit 1 Exam</h2>
+                    <span class="badge" style="font-size:1rem; padding:8px 20px;">
+                        <i class="far fa-clock"></i> 6 Questions
+                    </span>
+                </div>
+                <div class="exam-card">
+                    <form id="examForm">
+                        <!-- Q1 -->
+                        <div class="question">
+                            <p>1. Why should you change the font style in a document?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q1" value="A"> A. To make the page more colourful</label>
+                                <label><input type="radio" name="q1" value="B"> B. To improve readability for the reader</label>
+                                <label><input type="radio" name="q1" value="C"> C. To increase the word count</label>
+                                <label><input type="radio" name="q1" value="D"> D. To change the paper size</label>
+                            </div>
+                        </div>
+                        <!-- Q2 -->
+                        <div class="question">
+                            <p>2. What is the main difference between a line break and a paragraph break?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q2" value="A"> A. Line break moves to a new line without extra space</label>
+                                <label><input type="radio" name="q2" value="B"> B. Paragraph break adds a new page</label>
+                                <label><input type="radio" name="q2" value="C"> C. They are the same</label>
+                                <label><input type="radio" name="q2" value="D"> D. Line break changes the font</label>
+                            </div>
+                        </div>
+                        <!-- Q3 -->
+                        <div class="question">
+                            <p>3. Which type of list is best for items that are in a specific order (sequence)?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q3" value="A"> A. Bulleted list</label>
+                                <label><input type="radio" name="q3" value="B"> B. Numbered list</label>
+                                <label><input type="radio" name="q3" value="C"> C. Both are equally good</label>
+                                <label><input type="radio" name="q3" value="D"> D. No list should be used</label>
+                            </div>
+                        </div>
+                        <!-- Q4 -->
+                        <div class="question">
+                            <p>4. What is the purpose of the 'Track Changes' feature?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q4" value="A"> A. To change the text colour</label>
+                                <label><input type="radio" name="q4" value="B"> B. To record edits made by collaborators</label>
+                                <label><input type="radio" name="q4" value="C"> C. To add page numbers</label>
+                                <label><input type="radio" name="q4" value="D"> D. To insert images</label>
+                            </div>
+                        </div>
+                        <!-- Q5 -->
+                        <div class="question">
+                            <p>5. What does the 'Find and Replace' tool do?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q5" value="A"> A. Only finds text</label>
+                                <label><input type="radio" name="q5" value="B"> B. Finds text and replaces it with new text</label>
+                                <label><input type="radio" name="q5" value="C"> C. Checks spelling</label>
+                                <label><input type="radio" name="q5" value="D"> D. Creates a new document</label>
+                            </div>
+                        </div>
+                        <!-- Q6 -->
+                        <div class="question">
+                            <p>6. How can adding comments to a document help your team?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q6" value="A"> A. It allows you to give feedback and suggestions</label>
+                                <label><input type="radio" name="q6" value="B"> B. It makes the document more colourful</label>
+                                <label><input type="radio" name="q6" value="C"> C. It increases the number of pages</label>
+                                <label><input type="radio" name="q6" value="D"> D. It changes the font size</label>
+                            </div>
+                        </div>
+
+                        <div class="exam-actions">
+                            <button type="button" class="btn btn-gold" id="submitExam">
+                                <i class="fas fa-check-circle"></i> Submit &amp; Grade
+                            </button>
+                            <button type="reset" class="btn btn-outline">
+                                <i class="fas fa-undo-alt"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="resultBox" class="result-box">
+                        <i class="fas fa-star" style="color:var(--accent-gold);"></i>
+                        Your Score: <span class="score-highlight" id="scoreDisplay">0</span> / 6
+                        <br><span id="feedbackMsg" style="font-weight:500; display:inline-block; margin-top:6px;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-flex">
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="J&S Logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22 viewBox=%220 0 50 50%22%3E%3Crect fill=%22%230a1128%22 width=%2250%22 height=%2250%22 rx=%2210%22/%3E%3Ctext x=%2210%22 y=%2233%22 font-size=%2220%22 fill=%22%23f1c40f%22 font-family=%22Arial%22 font-weight=%22bold%22%3EJ%26S%3C/text%3E%3C/svg%3E'">
+                        <h3>House Of J&S Computer Training Center</h3>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>
+                        <i class="fas fa-code"></i> Oxford International Computing · Year 4 · Third Edition · Unit 1
+                        <br>&copy; 2026 House Of J&S — Built for educational purposes.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ============================================================
+        SCROLL TO TOP BUTTON
+        ============================================================ -->
+        <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+    </div>
+    <!-- END mainContent -->
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            // LOGIN SYSTEM
+            // ============================================================
+            const loginOverlay = document.getElementById('loginOverlay');
+            const mainContent = document.getElementById('mainContent');
+            const loginForm = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginError = document.getElementById('loginError');
+            const displayUsername = document.getElementById('displayUsername');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            const CORRECT_PASSWORD = 'HJS2024';
+
+            // Check if already logged in
+            const savedSession = localStorage.getItem('jsLoggedIn');
+            if (savedSession === 'true') {
+                const savedName = localStorage.getItem('jsUsername') || 'Student';
+                loginOverlay.classList.add('hidden');
+                mainContent.classList.add('visible');
+                displayUsername.innerHTML = `<i class="fas fa-user-circle"></i> ${savedName}`;
+            }
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                // Reset error
+                loginError.textContent = '';
+                usernameInput.classList.remove('error');
+                passwordInput.classList.remove('error');
+
+                if (!username) {
+                    loginError.textContent = '⚠️ Please enter your username.';
+                    usernameInput.classList.add('error');
+                    return;
+                }
+
+                if (password !== CORRECT_PASSWORD) {
+                    loginError.textContent = '⚠️ Incorrect password. Please try again.';
+                    passwordInput.classList.add('error');
+                    return;
+                }
+
+                // Success
+                localStorage.setItem('jsLoggedIn', 'true');
+                localStorage.setItem('jsUsername', username);
+                loginOverlay.classList.add('hidden');
+                mainContent.classList.add('visible');
+                displayUsername.innerHTML = `<i class="fas fa-user-circle"></i> ${username}`;
+            });
+
+            // Logout
+            logoutBtn.addEventListener('click', function() {
+                localStorage.removeItem('jsLoggedIn');
+                localStorage.removeItem('jsUsername');
+                mainContent.classList.remove('visible');
+                loginOverlay.classList.remove('hidden');
+                loginForm.reset();
+                loginError.textContent = '';
+                usernameInput.classList.remove('error');
+                passwordInput.classList.remove('error');
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================================
+            // VOCABULARY DATA
+            // ============================================================
+            const vocabularyData = [
+                { term: 'Document', definition: 'A file created with a word processor that contains text, images, and formatting.' },
+                { term: 'Font', definition: 'The style, size, and appearance of text in a document.' },
+                { term: 'Alignment', definition: 'How text is positioned on a page — left, center, right, or justified.' },
+                { term: 'Paragraph', definition: 'A group of sentences about one main idea, separated by a paragraph break.' },
+                { term: 'Heading', definition: 'A title or subtitle that introduces a section of a document.' },
+                { term: 'Bulleted List', definition: 'A list with dots, symbols, or icons before each item, used for items without a specific order.' },
+                { term: 'Numbered List', definition: 'A list with numbers in order, used for steps or items that follow a sequence.' },
+                { term: 'Header', definition: 'Text that appears at the top of every page in a document.' },
+                { term: 'Footer', definition: 'Text that appears at the bottom of every page in a document.' },
+                { term: 'Table of Contents', definition: 'A list of headings and their page numbers, helping readers navigate a document.' },
+                { term: 'Track Changes', definition: 'A feature that records all edits made to a document, allowing reviewers to accept or reject changes.' },
+                { term: 'Comment', definition: 'A note added to a document to provide feedback, ask questions, or suggest improvements.' },
+                { term: 'Find and Replace', definition: 'A tool that searches for specific text and replaces it with new text.' },
+                { term: 'Spell Check', definition: 'A tool that finds and highlights spelling mistakes in a document.' },
+                { term: 'Margin', definition: 'The blank space around the edges of a page.' },
+                { term: 'Word Processor', definition: 'Software used to create, edit, format, and print documents (e.g., Microsoft Word, Google Docs).' },
+                { term: 'Collaboration', definition: 'Working together with others on a document, often using shared files and review tools.' },
+                { term: 'Accessibility', definition: 'Designing documents so they can be used by people with disabilities, including screen reader support.' },
+                { term: 'Page Number', definition: 'A number that shows which page you are on, often placed in a header or footer.' },
+                { term: 'Line Break', definition: 'Moving to a new line without starting a new paragraph, created by pressing Shift+Enter.' },
+                { term: 'Paragraph Break', definition: 'Moving to a new line with extra space, created by pressing Enter, starting a new paragraph.' },
+                { term: 'Style', definition: 'A pre-set format for text, such as Heading 1, Heading 2, or Normal, that maintains consistency.' },
+                { term: 'Proofing', definition: 'The process of checking a document for spelling, grammar, and formatting errors.' },
+                { term: 'Grammar Check', definition: 'A tool that finds and suggests corrections for grammatical errors in a document.' },
+                { term: 'Screen Reader', definition: 'Software that reads text aloud to help visually impaired users navigate digital content.' }
+            ];
+
+            // ============================================================
+            // RENDER VOCABULARY
+            // ============================================================
+            const vocabGrid = document.getElementById('vocabGrid');
+            const vocabSearchInput = document.getElementById('vocabSearchInput');
+            const vocabCount = document.getElementById('vocabCount');
+
+            function renderVocab(filter = '') {
+                const filtered = vocabularyData.filter(item =>
+                    item.term.toLowerCase().includes(filter.toLowerCase()) ||
+                    item.definition.toLowerCase().includes(filter.toLowerCase())
+                );
+                vocabCount.textContent = `${filtered.length} terms`;
+
+                if (filtered.length === 0) {
+                    vocabGrid.innerHTML =
+                        `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-soft);">
+                            <i class="fas fa-search" style="font-size:2rem; color:var(--accent-gold);"></i>
+                            <p style="margin-top:10px;">No terms found matching "<strong>${filter}</strong>"</p>
+                        </div>`;
+                    return;
+                }
+
+                vocabGrid.innerHTML = filtered.map((item, index) => `
+                            <div class="vocab-card">
+                                <div class="term">
+                                    <i class="fas fa-bookmark"></i> ${item.term}
+                                </div>
+                                <div class="definition">${item.definition}</div>
+                                <div class="tag">#${index + 1} · Key Term</div>
+                            </div>
+                        `).join('');
+            }
+
+            renderVocab();
+
+            vocabSearchInput.addEventListener('input', function() {
+                renderVocab(this.value);
+            });
+
+            // ============================================================
+            // EXERCISE DONE BUTTONS + PROGRESS
+            // ============================================================
+            const doneBtns = document.querySelectorAll('.exercise-done-btn');
+            const savedExercises = JSON.parse(localStorage.getItem('jsexercises') || '{}');
+
+            function updateExerciseProgress(lessonId) {
+                const card = document.querySelector(`.unit-card[data-lesson="${lessonId}"]`);
+                if (!card) return;
+                const dots = card.querySelectorAll('.dot');
+                const label = card.querySelector(`#progress-${lessonId}`);
+                if (!label) return;
+                let done = 0;
+                dots.forEach(dot => {
+                    const ex = dot.dataset.exercise;
+                    if (savedExercises[ex]) {
+                        dot.classList.add('done');
+                        done++;
+                    } else {
+                        dot.classList.remove('done');
+                    }
+                });
+                label.textContent = `${done}/${dots.length}`;
+            }
+
+            doneBtns.forEach(btn => {
+                const exId = btn.dataset.exercise;
+                if (savedExercises[exId]) {
+                    btn.classList.add('completed');
+                    btn.innerHTML = '<i class="fas fa-check-circle"></i> Done';
+                }
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = this.dataset.exercise;
+                    if (savedExercises[id]) {
+                        delete savedExercises[id];
+                        this.classList.remove('completed');
+                        this.innerHTML = '<i class="fas fa-check"></i> Mark Done';
+                    } else {
+                        savedExercises[id] = true;
+                        this.classList.add('completed');
+                        this.innerHTML = '<i class="fas fa-check-circle"></i> Done';
+                    }
+                    localStorage.setItem('jsexercises', JSON.stringify(savedExercises));
+                    const lesson = id.substring(0, 3);
+                    updateExerciseProgress(lesson);
+                });
+            });
+
+            ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6'].forEach(lesson => {
+                updateExerciseProgress(lesson);
+            });
+
+            // ============================================================
+            // PRACTICE QUIZ — 20 Questions
+            // ============================================================
+            const quizData = [{
+                id: 'qz1',
+                question: 'What is the shortcut key to create a new document in most word processors?',
+                options: ['Ctrl+N', 'Ctrl+O', 'Ctrl+S', 'Ctrl+P'],
+                correct: 0
+            }, {
+                id: 'qz2',
+                question: 'Which text alignment is most commonly used for the body text of a formal letter?',
+                options: ['Centered', 'Right-aligned', 'Left-aligned', 'Justified'],
+                correct: 2
+            }, {
+                id: 'qz3',
+                question: 'What does Ctrl+B do in a word processor?',
+                options: ['Underlines text', 'Makes text bold', 'Changes font color', 'Copies text'],
+                correct: 1
+            }, {
+                id: 'qz4',
+                question: 'Which font type is generally considered most readable on digital screens?',
+                options: ['Serif (e.g. Times New Roman)', 'Sans-serif (e.g. Arial)', 'Script (e.g. Brush Script)',
+                    'Decorative (e.g. Impact)'
+                ],
+                correct: 1
+            }, {
+                id: 'qz5',
+                question: 'What is the key difference between a bulleted list and a numbered list?',
+                options: ['Bulleted lists use colors, numbered lists use black', 'Bulleted lists show order, numbered lists show no order',
+                    'Numbered lists show order, bulleted lists show no order', 'They are exactly the same'
+                ],
+                correct: 2
+            }, {
+                id: 'qz6',
+                question: 'Where do page numbers typically appear in a document?',
+                options: ['In the margin only', 'In the header or footer', 'In the main body text', 'In the table of contents'],
+                correct: 1
+            }, {
+                id: 'qz7',
+                question: 'What is the main purpose of the "Track Changes" feature?',
+                options: ['To change the document theme', 'To track and review edits made by collaborators',
+                    'To automatically save the document', 'To check spelling'
+                ],
+                correct: 1
+            }, {
+                id: 'qz8',
+                question: 'What does the "Find and Replace" tool allow you to do?',
+                options: ['Only find specific text', 'Find text and replace it with new text', 'Check grammar errors',
+                    'Insert images into the document'
+                ],
+                correct: 1
+            }, {
+                id: 'qz9',
+                question: 'Why is a Table of Contents (TOC) useful in a long document?',
+                options: ['It adds color to the document', 'It helps readers navigate to different sections',
+                    'It increases the page count', 'It automatically translates the document'
+                ],
+                correct: 1
+            }, {
+                id: 'qz10',
+                question: 'Why is accessibility important when creating documents?',
+                options: ['To make the document more colorful', 'To ensure the document can be used by people with disabilities',
+                    'To increase the file size', 'To add more images'
+                ],
+                correct: 1
+            }, {
+                id: 'qz11',
+                question: 'What is a "comment" in a document used for?',
+                options: ['To change the font size', 'To add feedback or suggestions without changing the text',
+                    'To delete text permanently', 'To add page numbers'
+                ],
+                correct: 1
+            }, {
+                id: 'qz12',
+                question: 'Which method is NOT a way to select text?',
+                options: ['Click and drag', 'Double-click a word', 'Triple-click a word', 'Right-click and select "Select All"'],
+                correct: 3
+            }, {
+                id: 'qz13',
+                question: 'What is a paragraph break?',
+                options: ['A break that moves to a new line with extra space', 'A break that moves to a new line without extra space',
+                    'A break that changes the font', 'A break that adds a page number'
+                ],
+                correct: 0
+            }, {
+                id: 'qz14',
+                question: 'What is a line break?',
+                options: ['A break that moves to a new line without extra space', 'A break that moves to a new line with extra space',
+                    'A break that changes the font size', 'A break that adds a new page'
+                ],
+                correct: 0
+            }, {
+                id: 'qz15',
+                question: 'Why should you use headings in a document?',
+                options: ['To make the document longer', 'To structure the content and make it easier to read',
+                    'To add color to the text', 'To change the document theme'
+                ],
+                correct: 1
+            }, {
+                id: 'qz16',
+                question: 'What does the "Accept" button do in Track Changes?',
+                options: ['It deletes the document', 'It approves and keeps the suggested change',
+                    'It rejects the suggested change', 'It saves the document'
+                ],
+                correct: 1
+            }, {
+                id: 'qz17',
+                question: 'What does the "Reject" button do in Track Changes?',
+                options: ['It approves and keeps the suggested change', 'It removes the suggested change',
+                    'It saves the document', 'It adds a new comment'
+                ],
+                correct: 1
+            }, {
+                id: 'qz18',
+                question: 'Which tool helps you find and correct spelling mistakes in a document?',
+                options: ['Find and Replace', 'Spell Check / Editor', 'Track Changes', 'Table of Contents'],
+                correct: 1
+            }, {
+                id: 'qz19',
+                question: 'What is the benefit of using styles (like Heading 1, Heading 2) in a document?',
+                options: ['They make the text look colorful', 'They help create a consistent format and enable automatic TOC generation',
+                    'They increase the file size', 'They add page numbers automatically'
+                ],
+                correct: 1
+            }, {
+                id: 'qz20',
+                question: 'When collaborating on a document, why is it helpful to share it with others using a cloud service?',
+                options: ['It makes the document slower to load', 'It allows multiple people to edit and review simultaneously',
+                    'It changes the document format', 'It deletes the document after sharing'
+                ],
+                correct: 1
+            }];
+
+            const quizContainer = document.getElementById('quizContainer');
+            let quizQuestionsHtml = '';
+
+            quizData.forEach((q, index) => {
+                quizQuestionsHtml += `
+                            <div class="quiz-question" id="quiz-${q.id}">
+                                <div class="q-text">${index+1}. ${q.question}</div>
+                                <div class="options">
+                                    ${q.options.map((opt, oi) => `
+                                        <label>
+                                            <input type="radio" name="${q.id}" value="${oi}">
+                                            ${String.fromCharCode(65 + oi)}. ${opt}
+                                        </label>
+                                    `).join('')}
+                                </div>
+                                <div class="feedback-badge"></div>
+                            </div>
+                        `;
+            });
+
+            quizContainer.innerHTML = quizQuestionsHtml;
+
+            const submitQuizBtn = document.getElementById('submitQuiz');
+            const resetQuizBtn = document.getElementById('resetQuiz');
+            const quizResultBox = document.getElementById('quizResultBox');
+            const quizScoreDisplay = document.getElementById('quizScoreDisplay');
+            const quizFeedbackMsg = document.getElementById('quizFeedbackMsg');
+            const quizScoreLabel = document.getElementById('quizScoreLabel');
+            const quizProgressFill = document.getElementById('quizProgressFill');
+
+            function updateQuizProgress() {
+                let answered = 0;
+                quizData.forEach(q => {
+                    const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+                    if (sel) answered++;
+                });
+                const pct = (answered / quizData.length) * 100;
+                quizProgressFill.style.width = pct + '%';
+                quizScoreLabel.textContent = `${answered} / ${quizData.length}`;
+            }
+
+            document.addEventListener('change', function(e) {
+                if (e.target.matches('.quiz-question input[type="radio"]')) {
+                    updateQuizProgress();
+                }
+            });
+
+            submitQuizBtn.addEventListener('click', function() {
+                let score = 0;
+                let allAnswered = true;
+                let results = [];
+
+                quizData.forEach((q) => {
+                    const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+                    const container = document.getElementById(`quiz-${q.id}`);
+                    const badge = container.querySelector('.feedback-badge');
+
+                    container.classList.remove('correct', 'wrong');
+
+                    if (selected) {
+                        const val = parseInt(selected.value);
+                        if (val === q.correct) {
+                            score++;
+                            container.classList.add('correct');
+                            badge.textContent = '✅ Correct!';
+                        } else {
+                            container.classList.add('wrong');
+                            badge.textContent =
+                                `❌ Incorrect. The correct answer was ${String.fromCharCode(65 + q.correct)}.`;
+                        }
+                    } else {
+                        allAnswered = false;
+                        container.classList.add('wrong');
+                        badge.textContent = '⚠️ Please answer this question.';
+                    }
+                });
+
+                quizResultBox.classList.add('show');
+                quizScoreDisplay.textContent = score;
+
+                if (!allAnswered) {
+                    quizFeedbackMsg.textContent = '⚠️ Please answer all questions before grading.';
+                    quizResultBox.style.borderLeftColor = '#f39c12';
+                    return;
+                }
+
+                quizResultBox.style.borderLeftColor = '#22c55e';
+                let level = '';
+                if (score === 20) {
+                    level = '🌟 Perfect! You are a Word Processing Master! (Extending)';
+                } else if (score >= 16) {
+                    level = '✅ Excellent! You have a strong understanding. (Secure)';
+                } else if (score >= 12) {
+                    level = '📖 Good effort! Review the lessons and try again. (Developing)';
+                } else if (score >= 8) {
+                    level = '📖 Keep practicing! Review the lessons and retake the quiz. (Emerging)';
+                } else {
+                    level = '🔄 Please revisit the lessons and try the quiz again.';
+                }
+                quizFeedbackMsg.textContent = level;
+            });
+
+            resetQuizBtn.addEventListener('click', function() {
+                document.querySelectorAll('.quiz-question input[type="radio"]').forEach(input => {
+                    input.checked = false;
+                });
+                document.querySelectorAll('.quiz-question').forEach(el => {
+                    el.classList.remove('correct', 'wrong');
+                    const badge = el.querySelector('.feedback-badge');
+                    if (badge) badge.textContent = '';
+                });
+                quizResultBox.classList.remove('show');
+                quizFeedbackMsg.textContent = '';
+                quizResultBox.style.borderLeftColor = '#22c55e';
+                updateQuizProgress();
+            });
+
+            updateQuizProgress();
+
+            // ============================================================
+            // EXAM LOGIC
+            // ============================================================
+            const examForm = document.getElementById('examForm');
+            const submitExamBtn = document.getElementById('submitExam');
+            const examResultBox = document.getElementById('resultBox');
+            const examScoreSpan = document.getElementById('scoreDisplay');
+            const examFeedbackMsg = document.getElementById('feedbackMsg');
+
+            const correctAnswers = { q1: 'B', q2: 'A', q3: 'B', q4: 'B', q5: 'B', q6: 'A' };
+            const totalQuestions = 6;
+
+            submitExamBtn.addEventListener('click', function() {
+                let score = 0;
+                let allAnswered = true;
+
+                for (let i = 1; i <= totalQuestions; i++) {
+                    const qName = 'q' + i;
+                    const selected = document.querySelector(`input[name="${qName}"]:checked`);
+                    if (selected) {
+                        if (selected.value === correctAnswers[qName]) {
+                            score++;
+                        }
+                    } else {
+                        allAnswered = false;
+                    }
+                }
+
+                examResultBox.classList.add('show');
+
+                if (!allAnswered) {
+                    examScoreSpan.innerText = score;
+                    examFeedbackMsg.innerText = '⚠️ Please answer all questions before submitting.';
+                    examResultBox.style.borderLeftColor = '#f39c12';
+                    return;
+                }
+
+                examScoreSpan.innerText = score;
+                examResultBox.style.borderLeftColor = '#22c55e';
+
+                let level = '';
+                if (score === 6) {
+                    level = '🌟 Excellent! You have mastered this unit. (Extending)';
+                } else if (score >= 4) {
+                    level = '✅ Good job! You understand the key concepts. (Secure)';
+                } else if (score >= 2) {
+                    level = '📖 Keep practicing. Review the lessons and try again. (Developing)';
+                } else {
+                    level = '🔄 Please revisit the lessons and retake the exam.';
+                }
+                examFeedbackMsg.innerText = level;
+            });
+
+            document.querySelector('button[type="reset"]').addEventListener('click', function() {
+                examResultBox.classList.remove('show');
+                examFeedbackMsg.innerText = '';
+                examResultBox.style.borderLeftColor = '#22c55e';
+            });
+
+            // ============================================================
+            // SCROLL TO TOP
+            // ============================================================
+            const scrollBtn = document.getElementById('scrollTopBtn');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) {
+                    scrollBtn.classList.add('visible');
+                } else {
+                    scrollBtn.classList.remove('visible');
+                }
+            });
+
+            scrollBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================================
+            // SMOOTH NAV
+            // ============================================================
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // ============================================================
+            // ACTIVE NAV LINK
+            // ============================================================
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('section[id], div[id]');
+
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // ============================================================
+            // CHALLENGE CARD INTERACTIVITY
+            // ============================================================
+            document.querySelectorAll('.challenge-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('h4')?.textContent || 'Challenge';
+                    alert(
+                        `💡 "${title}" — Try to complete this challenge on your own device! Use the skills you learned in the lessons.`
+                        );
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
